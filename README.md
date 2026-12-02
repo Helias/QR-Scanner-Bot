@@ -2,6 +2,10 @@
 
 This bot is online at [@qr_scanner_bot](https://t.me/qr_scanner_bot), try it!
 
+Send it a picture of a QR code and it replies with the content:
+
+<img src="screenshot.png" alt="QR Scanner Bot replying with the link in a QR code" width="500">
+
 ## Requirements
 
 This bot run in python3+, you can install the required libraries with:
