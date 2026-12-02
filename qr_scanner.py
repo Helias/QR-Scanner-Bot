@@ -2,7 +2,7 @@
 
 # Telegram
 from telegram import Update, InlineKeyboardMarkup, InlineKeyboardButton
-from telegram.ext import Updater, Filters, MessageHandler, CallbackContext
+from telegram.ext import Updater, Filters, CommandHandler, MessageHandler, CallbackContext
 
 # QR Code
 from pyzbar.pyzbar import decode
@@ -16,6 +16,9 @@ from io import BytesIO
 from PIL import Image
 
 TOKEN = "TOKEN_FROM_@BOTFATHER"
+
+def start(update: Update, context: CallbackContext):
+	update.message.reply_text("Hi! Send me a picture of a QR code and I will reply with its content.")
 
 def decode_qr(update: Update, context: CallbackContext):
 	chat_id = update.message.chat_id
@@ -41,6 +44,7 @@ def main():
 	updater = Updater(TOKEN, request_kwargs={'read_timeout': 20, 'connect_timeout': 20}, use_context=True)
 	dp = updater.dispatcher
 
+	dp.add_handler(CommandHandler("start", start))
 	dp.add_handler(MessageHandler(Filters.photo, decode_qr))
 
 	updater.start_polling()
